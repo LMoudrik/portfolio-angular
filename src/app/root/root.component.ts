@@ -1,11 +1,13 @@
+// src/app/root/root.component.ts
 import { Component } from '@angular/core';
-import { NavbarComponent } from '../components/navbar/navbar.component';
 import { HeroComponent } from '../components/hero/hero.component';
+import { NavbarComponent } from '../components/navbar/navbar.component';
+import { AproposComponent } from '../components/about/apropos.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [NavbarComponent, HeroComponent],
+  imports: [NavbarComponent, HeroComponent, AproposComponent],
   templateUrl: './root.component.html',
   styleUrls: ['./root.component.scss']
 })

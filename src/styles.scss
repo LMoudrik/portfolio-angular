@@ -1,4 +1,6 @@
 @use 'sass:math';
+@import 'aos/dist/aos.css';
+
 ::selection {
   background: #f9a8d4; 
   color: #d81b60;         
@@ -8,7 +10,9 @@
   --bg-color: #f3f3f3;
   --accent-color: #d81b60; // rose fuchsia
 }
-
+/* styles.scss (global) */
+[data-theme="dark"] .apropos { background:#1c1c1c; color:#f0f0f0; }
+  
 [data-theme='dark'] {
   --text-color: #fff;
   --bg-color: #0a0a0a;

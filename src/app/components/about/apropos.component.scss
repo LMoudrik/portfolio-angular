@@ -1,0 +1,90 @@
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.apropos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 4rem 2rem;
+  background-color: #f5f5f5;
+  color: #333;
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  .container {
+    max-width: 900px;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+
+    span {
+      color: var(--accent-color);
+    }
+  }
+
+  h3 {
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.5rem;
+
+    /* Ligne dégradée centrée sous le texte avec animation */
+    &::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      transform-origin: center;
+      bottom: 0;
+      width: 80%;
+      height: 3px;
+      background: linear-gradient(to right, var(--accent-color), #6a11cb);
+      border-radius: 5px;
+      transition: transform 0.6s ease;
+    }
+  }
+
+  /* Quand la section devient visible, la ligne s'étire */
+  &.visible h3::after {
+    transform: translateX(-50%) scaleX(1);
+  }
+
+  p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-top: 1.5rem;
+    text-align: justify;
+
+    a {
+      background: linear-gradient(to right, var(--accent-color), #6a11cb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+      transition: filter 0.3s ease;
+
+      &:hover {
+        filter: brightness(1.2);
+      }
+    }
+  }
+}
+
+/* Dark mode */
+:host-context([data-theme="dark"]) .apropos {
+  background-color: #0a0a0a;
+  color: #f0f0f0;
+}

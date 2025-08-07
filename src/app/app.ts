@@ -1,11 +1,21 @@
-import { Component, signal } from '@angular/core';
+// src/app/app.ts
+import { Component, OnInit, signal } from '@angular/core';
+import * as AOS from 'aos';
 
 @Component({
   selector: 'app-root',
-  imports: [],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
+  imports: [],
+  standalone: true
 })
-export class App {
+export class App implements OnInit {
   protected readonly title = signal('mon-portfolio');
+
+ ngOnInit(): void {
+  AOS.init({
+    duration: 1000,
+    once: true
+  });
+  }
 }
