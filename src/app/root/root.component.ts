@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
 import { NavbarComponent } from '../components/navbar/navbar.component';
+import { HeroComponent } from '../components/hero/hero.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [NavbarComponent],
+  imports: [NavbarComponent, HeroComponent],
   templateUrl: './root.component.html',
-  styleUrl: './root.component.scss'
+  styleUrls: ['./root.component.scss']
 })
 export class RootComponent {}

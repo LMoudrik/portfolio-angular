@@ -1,0 +1,32 @@
+<section class="hero" id="hero" data-theme="light">
+     
+  <div class="background-animation"></div>
+
+  <div class="hero-content">
+    <h1>Je suis <span class="highlight">Laila Moudrik</span></h1>
+    <!-- <h2 class="typed">Développeuse Web & Digitale</h2> -->
+    <h2 class="typed">{{ typedText }}</h2>
+
+    <p>Passionnée par l’innovation numérique et l’efficacité web.</p>
+
+     <div class="buttons">
+      <a href="/Laila_Moudrik_CV_dev.pdf" class="btn pink" download>
+        <i class="fas fa-download"></i> CV Français
+      </a>
+      <a href="/Laila_Moudrik_CV_EN.pdf" class="btn light" download>
+        <i class="fas fa-download"></i> CV Anglais
+      </a>
+    </div>
+  <div class="matrix">
+  <span
+    *ngFor="let digit of digits"
+    [style.top.%]="digit.top"
+    [style.left.%]="digit.left"
+  >
+    {{ digit.value }}
+  </span>
+</div>
+
+
+  </div>
+</section>

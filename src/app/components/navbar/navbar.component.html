@@ -1,6 +1,9 @@
-<nav class="navbar">
+<nav class="navbar" [class.hide-navbar]="!showNavbar">
+
   <div class="logo">
-    <img src="../../../assets/images/logo.png" alt="Logo Laila" />
+<img src="/logo.png" alt="Logo Laila" width="45" height="45" />
+ 
+
   </div>
 
   <div class="burger" (click)="toggleMenu()">

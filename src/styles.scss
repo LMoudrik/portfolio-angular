@@ -1,19 +1,45 @@
+@use 'sass:math';
+::selection {
+  background: #f9a8d4; 
+  color: #d81b60;         
+}
 :root {
-  --text-color: #fff;
-  --bg-color: #121212;
-  --accent-color: #00cfff;
+  --text-color: #111;
+  --bg-color: #f3f3f3;
+  --accent-color: #d81b60; // rose fuchsia
 }
 
-[data-theme="light"] {
-  --text-color: #111;
-  --bg-color: #fff;
-  --accent-color: #0066cc;
+[data-theme='dark'] {
+  --text-color: #fff;
+  --bg-color: #0a0a0a;
+  --accent-color: #d81b60;
 }
 
 body {
+  margin: 0;
   background-color: var(--bg-color);
   color: var(--text-color);
-  margin: 0;
   font-family: 'Segoe UI', sans-serif;
-  transition: all 0.3s ease;
+  scroll-behavior: smooth;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+:root {
+  --text-color: #111;
+  --bg-color: #f3f3f3;
+  --accent-color: #d81b60; // rose fuchsia
+}
+
+[data-theme='dark'] {
+  --text-color: #fff;
+  --bg-color: #0a0a0a;
+  --accent-color: #d81b60;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Segoe UI', sans-serif;
+  scroll-behavior: smooth;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }

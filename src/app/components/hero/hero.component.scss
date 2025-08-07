@@ -1,0 +1,182 @@
+
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  overflow: hidden;
+  text-align: center;
+  color: var(--text-color);
+  padding: 0.7rem;
+  background-color: var(--bg-color);
+
+  .background-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(-45deg, #1e1e2f, #2e4057, #233b4d, #1c2d4a);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+    z-index: -1;
+    opacity: 0.2;
+  }
+
+  .hero-content {
+    z-index: 2;
+    max-width: 900px;
+
+    h1 {
+      font-size: 4.5rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+
+      .highlight {
+        color: var(--accent-color);
+      }
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin: 1rem 0;
+    }
+
+    p {
+      font-size: 1rem;
+      opacity: 0.8;
+      margin-bottom: 2rem;
+      max-width: 500px;
+      margin-inline: auto;
+    }
+
+    .btn-group,
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+
+      .btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+        border-radius: 25px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        background-color: var(--accent-color);
+        color: #fff;
+
+        &:hover {
+          transform: scale(1.05);
+          background-color: var(--accent-color);
+          filter: brightness(0.9);
+        }
+
+        &.light {
+          background-color: var(--light-color);
+          color: var(--text-color);
+          border: 1px solid #ccc;
+
+          &:hover {
+            background-color: #f3f3f3;
+          }
+        }
+      }
+    }
+  }
+}
+
+.floating-digits {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+
+  .digit {
+    position: absolute;
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.505); // couleur par défaut (dark mode)
+    animation: float 10s linear infinite;
+    left: calc(100% * #{random(100)} / 100);
+    top: calc(100% * #{random(100)} / 100);
+  }
+}
+
+
+
+.matrix {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+
+  span {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.1);
+    font-size: 1rem;
+    animation: float 8s linear infinite;
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero .hero-content h2 {
+    font-size: 1.3rem;
+  }
+
+  .hero .hero-content p {
+    font-size: 0.9rem;
+  }
+}
+
+:host {
+  display: block;
+  overflow-x: hidden;
+}
+
+
