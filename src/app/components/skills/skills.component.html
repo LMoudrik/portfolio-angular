@@ -1,0 +1,15 @@
+<section id="skills" class="skills fade-up">
+  <!-- En-tête -->
+  <div class="section-head">
+    <h2><span>Mes</span> Compétences</h2>
+    <p>Technologies et frameworks avec lesquels je travaille pour créer des expériences digitales.</p>
+    <div class="underline animate-underline"></div>
+  </div>
+
+  <!-- Grille des skills -->
+  <div class="grid">
+    <article class="skill-card" *ngFor="let skill of skills; trackBy: trackByName">
+      <img [src]="skill.icon" [alt]="skill.name" loading="lazy" />
+    </article>
+  </div>
+</section>

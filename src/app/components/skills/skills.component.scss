@@ -1,0 +1,95 @@
+.skills {
+  padding: 4rem 1.25rem 5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: var(--text-color);
+
+  .section-head {
+    text-align: center;
+    margin-bottom: 2rem;
+
+    h2 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800;
+      margin: 0 0 .5rem;
+
+      span {
+        background: linear-gradient(90deg, #ff2f6e, #6a11cb);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+    }
+
+    p {
+      opacity: .8;
+      font-size: clamp(.95rem, 1.6vw, 1.05rem);
+      margin: 0 0 0.5rem;
+    }
+
+    .underline {
+      width: 80px;
+      height: 4px;
+      margin: 0 auto;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff2f6e, #6a11cb);
+      transform-origin: left;
+    }
+
+    .animate-underline {
+      animation: underlineGrow 1s ease forwards;
+    }
+  }
+}
+
+/* Animation du trait */
+@keyframes underlineGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Grille */
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+}
+
+/* Cartes réduites */
+.skill-card {
+  border-radius: 14px;
+  padding: 0.75rem;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform .2s ease, box-shadow .2s ease;
+
+  img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Fade-up */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
