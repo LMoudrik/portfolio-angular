@@ -17,15 +17,16 @@
         <i class="fas fa-download"></i> CV Anglais
       </a>
     </div>
-  <div class="matrix">
-  <span
+      <div class="matrix">
+        <span
+    class="digit"
     *ngFor="let digit of digits"
     [style.top.%]="digit.top"
     [style.left.%]="digit.left"
   >
     {{ digit.value }}
-  </span>
-</div>
+      </span>
+    </div>
 
 
   </div>

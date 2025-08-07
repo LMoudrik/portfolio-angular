@@ -1,24 +1,29 @@
-import { Component, ElementRef, AfterViewInit, ViewChild } from '@angular/core';
+import { Component, AfterViewInit, ElementRef, ViewChild } from '@angular/core';
 
 @Component({
   selector: 'app-apropos',
-  standalone: true,
   templateUrl: './apropos.component.html',
   styleUrls: ['./apropos.component.scss']
 })
 export class AproposComponent implements AfterViewInit {
-  @ViewChild('aproposSection') aproposSection!: ElementRef;
+  @ViewChild('aproposRef', { static: true }) aproposRef!: ElementRef<HTMLElement>;
 
   ngAfterViewInit(): void {
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target); // empêche l’animation à chaque scroll
-        }
-      });
-    }, { threshold: 0.2 });
+    const el = this.aproposRef.nativeElement;
 
-    observer.observe(this.aproposSection.nativeElement);
+    const observer = new IntersectionObserver((entries, obs) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          el.classList.add('visible');   // triggers fade-up + line animation
+          obs.unobserve(entry.target);   // run once
+        }
+      }
+    }, {
+      threshold: 0.2,
+      root: null,
+      rootMargin: '0px 0px -10% 0px' // triggers a touch earlier
+    });
+
+    observer.observe(el);
   }
 }

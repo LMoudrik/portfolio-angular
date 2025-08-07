@@ -30,18 +30,19 @@ export class NavbarComponent {
     this.menuOpen = false;
   }
 
-  @HostListener('window:scroll', [])
-  onWindowScroll() {
-    const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+@HostListener('window:scroll', [])
+onWindowScroll() {
+  const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+  const threshold = 10;
 
-    if (currentScroll < this.lastScrollTop) {
-      // Remonte → afficher
-      this.showNavbar = true;
-    } else if (currentScroll > this.lastScrollTop + 10) {
-      // Descend → cacher
-      this.showNavbar = false;
-    }
-
-    this.lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+  if (currentScroll < this.lastScrollTop - threshold) {
+    this.showNavbar = true; // remonte → afficher
+  } else if (currentScroll > this.lastScrollTop + threshold) {
+    this.showNavbar = false; // descend → cacher
   }
+
+  this.lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+}
+
+
 }

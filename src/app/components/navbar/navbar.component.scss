@@ -1,10 +1,14 @@
 .navbar {
-  position: relative;
-  margin: 2rem auto;
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 1rem auto;
   padding: 1.2rem 3rem;
   border: 1px solid var(--text-color);
   border-radius: 50px;
-  background-color: var(--bg-color);
+  background-color: rgba(0, 0, 0, 0.6); /* par défaut : mode sombre transparent */
+  backdrop-filter: blur(10px);
   color: var(--text-color);
   display: flex;
   align-items: center;
@@ -13,11 +17,31 @@
   width: 80%;
   max-width: 1200px;
   box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
-  transition: all 0.3s ease;
+  transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
 }
+
+/* Fond blanc en mode clair */
+.light-theme .navbar {
+  background-color: rgba(245, 245, 245, 0.982); /* gris très clair */
+}
+
+
+/* Effet disparition en scroll */
+.hide-navbar {
+  transform: translateX(-50%) translateY(-120%);
+  opacity: 0;
+}
+
 .logo {
   display: flex;
   align-items: center;
+}
+
+.logo img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .nav-links {
@@ -28,39 +52,6 @@
   list-style: none;
   margin: 0;
   padding: 0;
-}
-.theme-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-}
-
-.hide-navbar {
-  transform: translateY(-100%);
-  opacity: 0;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.logo img {
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.burger {
-  display: none;
-  font-size: 1.8rem;
-  cursor: pointer;
-  user-select: none;
-}
-
-.nav-links {
-  list-style: none;
-  display: flex;
-  gap: 2.5rem;
-  padding: 0;
-  margin: 0;
 
   li a {
     color: var(--text-color);
@@ -100,6 +91,14 @@
   &:hover {
     transform: scale(1.2);
   }
+}
+
+/* Burger visible uniquement sur mobile */
+.burger {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  user-select: none;
 }
 
 @media (max-width: 768px) {
