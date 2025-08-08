@@ -1,22 +1,19 @@
 <nav class="navbar" [class.hide-navbar]="!showNavbar">
-
   <div class="logo">
-<img src="/logo.png" alt="Logo Laila" width="45" height="45" />
- 
-
+    <img src="/llogo.png" alt="Logo Laila" width="45" height="45" />
   </div>
 
-  <div class="burger" (click)="toggleMenu()">
-    ☰
-  </div>
+  <div class="burger" (click)="toggleMenu()">☰</div>
 
   <ul class="nav-links" [class.open]="menuOpen">
-    <li><a href="#hero" (click)="closeMenu()">Accueil</a></li>
-    <li><a href="#about" (click)="closeMenu()">À propos</a></li>
-    <li><a href="#skills" (click)="closeMenu()">Compétences</a></li>
-    <li><a href="#projects" (click)="closeMenu()">Projets</a></li>
-    <li><a href="#gallery" (click)="closeMenu()">Galerie</a></li>
-    <li><a href="#contact" (click)="closeMenu()">Contact</a></li>
+    <li><a (click)="goTo('hero')">Accueil</a></li>
+    <li><a (click)="goTo('about')">À propos</a></li>
+    <li><a (click)="goTo('skills')">Compétences</a></li>
+    <!-- Keep these as internal sections if they exist on Home -->
+    <!-- <li><a (click)="goTo('projects')">Projets</a></li>
+    <li><a (click)="goTo('gallery')">Gallery</a></li> -->
+
+    <li><a routerLink="/contact" routerLinkActive="active">Contact</a></li>
   </ul>
 
   <div class="theme-toggle" (click)="toggleTheme()">

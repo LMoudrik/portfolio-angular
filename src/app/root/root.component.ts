@@ -1,15 +1,13 @@
-// src/app/root/root.component.ts
 import { Component } from '@angular/core';
-import { HeroComponent } from '../components/hero/hero.component';
+import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from '../components/navbar/navbar.component';
-import { AproposComponent } from '../components/about/apropos.component';
-import { SkillsComponent } from "../components/skills/skills.component";
+import { FooterComponent } from '../components/footer/footer.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [NavbarComponent, HeroComponent, AproposComponent, SkillsComponent],
+  imports: [RouterOutlet, NavbarComponent, FooterComponent],
   templateUrl: './root.component.html',
-  styleUrls: ['./root.component.scss']
+  styleUrls: ['./root.component.scss'],
 })
 export class RootComponent {}
