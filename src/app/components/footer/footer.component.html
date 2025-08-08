@@ -1,3 +1,48 @@
 <footer class="footer">
-  <p>&copy; {{ currentYear }} Laila Moudrik — All Rights Reserved.</p>
+  <!-- Vagues décoratives (dégradé + parallax) -->
+  <div class="waves" aria-hidden="true">
+    <!-- <svg class="wave wave-1" viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0,0 C300,90 900,0 1200,80 L1200,0 L0,0 Z"></path>
+    </svg>
+    <svg class="wave wave-2" viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0,0 C250,60 950,40 1200,90 L1200,0 L0,0 Z"></path>
+    </svg>
+    <svg class="wave wave-3" viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0,0 C200,50 1000,20 1200,70 L1200,0 L0,0 Z"></path>
+    </svg> -->
+  </div>
+
+  <div class="container">
+    <div class="row top">
+      <div class="brand">
+        <a class="logo" href="/" aria-label="Accueil">
+          <span class="mark">Lm</span>
+          <span class="name">Laila Moudrik</span>
+        </a>
+        <p class="tagline">Design & Développement d’expériences web élégantes.</p>
+      </div>
+
+      <nav class="links" aria-label="Navigation pied de page">
+        <a href="#hero">Accueil</a>
+        <!-- <a href="#skills">Compétences</a>
+        <a href="#projects">Projets</a>
+        <a href="#contact">Contact</a> -->
+      </nav>
+
+      <div class="actions">
+        <a class="social linkedin" href="https://www.linkedin.com/in/lailamoudrik" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 11.02 5.001 2.5 2.5 0 01-.02-5zM4 9h2v12H4zM9.5 9h1.9v1.55h.03c.27-.49.93-1.04 1.9-1.04 1.97 0 2.37 1.29 2.37 3.01V21h-2v-7.52c0-.75-.02-1.71-1.06-1.71-1.05 0-1.21.82-1.21 1.65V21h-2V9z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <button class="backtop" type="button" (click)="backToTop()" aria-label="Retour en haut">
+          ↑ Haut de page
+        </button>
+      </div>
+    </div>
+
+    <div class="row bottom">
+      <p class="legal">© {{ currentYear }} Laila Moudrik — Tous droits réservés.</p>
+    </div>
+  </div>
 </footer>

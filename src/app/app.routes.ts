@@ -11,7 +11,7 @@ export const routes: Routes = [
 
   // (Optional) direct pages if you ever split them
   // { path: 'gallery', loadComponent: () => import('./components/gallery/gallery.component').then(m => m.GalleryComponent) },
-  // { path: 'projects', loadComponent: () => import('./components/projects/projects.component').then(m => m.ProjectsComponent) },
+  { path: 'projects', loadComponent: () => import('./components/projects/projects.component').then(m => m.ProjectsComponent) },
 
   { path: '**', redirectTo: 'home' },
 ];

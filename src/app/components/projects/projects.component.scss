@@ -1,0 +1,282 @@
+/* =========================
+   THEME & PALETTE
+   ========================= */
+:root {
+  --grad-1: #ff4d8d;      /* rose */
+  --grad-2: #7b61ff;      /* violet */
+  --accent: #ff4d8d;
+
+  --bg: #0e0e0e;
+  --text: #f4f4f5;
+  --muted: #b7b7b7;
+  --card: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.10);
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+html[data-theme="light"] {
+  --bg: #f3f3f3;
+  --text: #111;
+  --muted: #666;
+  --card: #ffffff;
+  --border: rgba(0,0,0,.08);
+  --shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+@mixin gradient-bg {
+  background-image: linear-gradient(90deg, var(--grad-1), var(--grad-2));
+}
+
+/* =========================
+   CONTAINER & TITLE
+   ========================= */
+.projects-container {
+  padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1rem, 2.5vw, 2rem) 3rem;
+  color: var(--text);
+
+   h1 {
+    font-size: clamp(1.9rem, 4.5vw, 3rem);
+    font-weight: 800;
+    text-align: center;
+    margin: 1rem 0 1rem;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+
+    .title-text {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .25rem; /* rapproche Mes et Projets */
+    }
+   .projects-container h1 .title-accent {
+  display: inline;
+  background-image: linear-gradient(90deg, var(--grad-1), var(--grad-2)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+
+      .projects-container .underline {
+  width: 200px;
+  height: 4px;
+  margin: .6rem auto 1.6rem; /* centrée sous le titre */
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff2f6e, #6a11cb);
+  transform-origin: left;
+  transform: scaleX(0); /* commence masquée */
+}
+
+.projects-container .animate-underline {
+  animation: underlineGrow 0.9s ease forwards;
+}
+
+@keyframes underlineGrow {
+  from { transform: scaleX(0); opacity: .6; }
+  to   { transform: scaleX(1); opacity: 1; }
+}
+
+  }
+}
+
+/* =========================
+   FILTERS (PILLS)
+   ========================= */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  justify-content: center;
+  margin-bottom: 2.2rem;
+  position: relative;
+
+  button {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    padding: .6rem 1.1rem;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: .2px;
+    cursor: pointer;
+    transition: all .25s ease;
+    backdrop-filter: blur(6px);
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0,0,0,.12);
+      border-color: transparent;
+      @include gradient-bg;
+      color: #fff;
+    }
+
+    &.active {
+      @include gradient-bg;
+      color: #fff;
+      border-color: transparent;
+      box-shadow:
+        0 8px 22px rgba(0,0,0,.18),
+        inset 0 0 0 1px rgba(255,255,255,.08);
+    }
+  }
+
+  /* Ligne dégradée sous la barre de filtres */
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -14px;
+    width: min(760px, 80%);
+    height: 4px;
+    border-radius: 999px;
+    @include gradient-bg;
+    opacity: .95;
+  }
+}
+
+/* =========================
+   GRID
+   ========================= */
+.cards {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  align-items: stretch;
+}
+
+/* =========================
+   FLIP CARDS
+   ========================= */
+.flip-card {
+  perspective: 1200px;
+  height: 340px;
+  border-radius: 18px;
+  position: relative;
+  animation: fadeUp .6s ease both;
+
+  &:nth-child(2) { animation-delay: .05s; }
+  &:nth-child(3) { animation-delay: .1s; }
+  &:nth-child(4) { animation-delay: .15s; }
+
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    transform-style: preserve-3d;
+    transition: transform .7s cubic-bezier(.2,.7,.2,1), box-shadow .3s;
+    box-shadow: var(--shadow);
+    background: linear-gradient(90deg, var(--grad-1), var(--grad-2));
+    padding: 1px; /* bordure dégradée */
+  }
+
+  &:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card-front,
+  .flip-card-back {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    backface-visibility: hidden;
+    overflow: hidden;
+    background-clip: padding-box;
+  }
+
+  .flip-card-front {
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    align-items: stretch;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 10px;
+      @include gradient-bg;
+      opacity: .95;
+      pointer-events: none;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background:
+        radial-gradient(120% 120% at 0% 0%, rgba(255,255,255,.08) 0%, transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.06), rgba(0,0,0,.04));
+    }
+
+    .card-title {
+      padding: .9rem 1rem 1.1rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+  }
+
+  .flip-card-back {
+    transform: rotateY(180deg);
+    @include gradient-bg;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 1.1rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(0,0,0,.08));
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+
+    h3 { font-size: 1.15rem; line-height: 1.3; margin: 0 0 .5rem; font-weight: 800; }
+    p { font-size: .96rem; line-height: 1.45; opacity: .95; margin: 0 0 .4rem; }
+    small { opacity: .9; font-weight: 600; letter-spacing: .2px; }
+  }
+}
+
+/* =========================
+   ANIMATIONS
+   ========================= */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); filter: blur(2px); }
+  to   { opacity: 1; transform: translateY(0);  filter: blur(0); }
+}
+
+/* =========================
+   RESPONSIVE TWEAKS
+   ========================= */
+@media (max-width: 420px) {
+  .flip-card { height: 300px; }
+  .projects-container h1::after { height: 5px; width: 90px; }
+}
+/* === FIX final: "Mes" en dégradé, anti-écrasement === */
+.projects-container h1 .title-accent {
+  display: inline !important;                 /* pas de bloc rose */
+  background-image: linear-gradient(90deg, var(--grad-1), var(--grad-2)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+
+  /* Petits boucliers */
+  text-shadow: none !important;
+  mix-blend-mode: normal !important;
+  filter: none !important;
+}
+
+
+
+
