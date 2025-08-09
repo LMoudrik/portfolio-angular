@@ -11,7 +11,7 @@ import { CommonModule } from '@angular/common';
 export class HeroComponent implements OnInit {
 
   typedText: string = '';
-  fullText: string = 'Développeuse Web & Digitale';
+  fullText: string = 'Ingénieure en Systèmes d’Information & Transformation Digitale';
   index: number = 0;
 
   ngOnInit(): void {
