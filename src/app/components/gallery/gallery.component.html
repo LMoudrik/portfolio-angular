@@ -1,0 +1,32 @@
+<div class="gallery-container">
+  <h1>
+    <span class="title-text">
+      <span class="title-accent" style="color: #d81b60;">Ma</span>
+      
+      <span>Galerie</span>
+    </span>
+  </h1>
+  <div class="underline animate-underline"></div>
+
+  <!-- Section GITEX -->
+  <h2 class="section-title">GITEX Africa & Forum e‑Santé</h2>
+  <div class="grid">
+    <figure class="gallery-item" *ngFor="let src of gitex">
+      <img [src]="src" alt="GITEX Africa" loading="lazy" />
+      <figcaption class="overlay">
+        <span>Exhibitor </span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Section e‑Santé -->
+  <!-- <h2 class="section-title">Forum e‑Santé</h2>
+  <div class="grid">
+    <figure class="gallery-item" *ngFor="let src of esante">
+      <img [src]="src" alt="Forum e‑Santé" loading="lazy" />
+      <figcaption class="overlay">
+        <span>Forum e‑Santé</span>
+      </figcaption>
+    </figure>
+  </div>
+</div> -->

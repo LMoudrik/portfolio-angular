@@ -30,7 +30,7 @@ export class ProjectsComponent {
 
     { title: 'Projet site web touristique – GITEX Africa', type: 'Académique',
       description: 'Site vitrine pour les visiteurs étrangers souhaitant découvrir le Maroc (infos, photos, points d’intérêt).',
-      role: 'Développement binôme', image: '/poster.jpg' },
+      role: 'Développement solo', image: '/poster.jpg' },
 
     { title: 'Automatisation RPA – CMR', type: 'Stage',
       description: 'Automatisation de la saisie et du tri de données Excel avec UiPath pour gagner en productivité.',
