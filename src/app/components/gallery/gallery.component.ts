@@ -10,7 +10,7 @@ import { CommonModule } from '@angular/common';
 })
 export class GalleryComponent implements AfterViewInit {
 
-  gitex = ['/gitex1.jpg', '/gitex2.jpg', '/gitex3.jpg', '/gitex4.jpg', '/gitex5.jpg','/gitex6.jpg', '/gitex7.jpg','/gitex8.jpg','/esante1.jpg', '/esante2.jpg'];
+  gitex = ['/gitex1.jpg', '/gitex2.jpg', '/gitex3.jpg', '/gitex4.jpg', '/gitex5.jpg','/gitex6.jpg', '/gitex7.jpg','/esante1.jpg', '/esante2.jpg'];
 //   esante = ['/esante1.jpg', '/esante2.jpg'];
 
   ngAfterViewInit(): void {
