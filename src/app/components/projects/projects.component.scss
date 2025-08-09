@@ -115,7 +115,7 @@ html[data-theme="light"] {
 
     &.active {
       @include gradient-bg;
-      color: #fff;
+      color: #d81b60;
       border-color: transparent;
       box-shadow:
         0 8px 22px rgba(0,0,0,.18),
@@ -226,7 +226,7 @@ html[data-theme="light"] {
   .flip-card-back {
     transform: rotateY(180deg);
     @include gradient-bg;
-    color: #fff;
+    color: #d81b60;
     display: grid;
     place-items: center;
     text-align: center;
